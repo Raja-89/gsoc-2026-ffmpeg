@@ -48,11 +48,10 @@ To validate the zero-copy pipeline, I benchmarked 10 seconds of 1080p video (300
 
 ## 🛠️ Pull Requests & Code
 - **Merged PRs:** 
-  - [avfilter/dnn: add batching to LibTorch backend] *(Add link here)*
-  - [avfilter/dnn: fix teardown race condition] *(Add link here)*
-  - [avfilter/dnn: allow parameterless models] *(Add link here)*
-- **Open PR:**
-  - [#23848: avfilter/dnn: implement zero-copy CUDA tensor mapping for Torch backend](https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/23848)
+  - [avfilter/dnn: add batching to LibTorch backend](https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/23693)
+  - [avfilter/dnn: fix teardown race condition](https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/23891)
+  - [avfilter/dnn: allow parameterless models](https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/23927)
+  - [avfilter/dnn: implement zero-copy CUDA tensor mapping for Torch backend](https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/23848)
 
 ---
 
