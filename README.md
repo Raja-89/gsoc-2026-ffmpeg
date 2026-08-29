@@ -26,7 +26,7 @@ Prior to this project, the Torch backend processed frames strictly one-by-one (`
 - **Implementation:** Modern video streams can change resolutions dynamically. I restructured the model allocation and teardown logic to prevent race conditions during filter uninitialization and dynamic reconfiguration. Additionally, I patched a bug that prevented parameterless TorchScript models from executing.
 - **Status:** ✅ Merged upstream into FFmpeg `master`.
 
-### 3. Zero-Copy CUDA Memory Mapping (In Review)
+### 3. Zero-Copy CUDA Memory Mapping (Merged)
 This was the most technically complex phase of the project, completely eliminating the costly host-to-device (CPU to GPU) memory copy for inference.
 - **Implementation:** I intercepted FFmpeg's `AV_PIX_FMT_CUDA` hardware frames. By utilizing `torch::from_blob` mapped with a custom memory deleter tied to FFmpeg's `AVBuffer` ref-counting system, the backend now interprets the VRAM pointer natively as a PyTorch tensor.
 - **Device-to-Device Output:** The output tensor is copied directly into the downstream CUDA frame on the GPU, bypassing `sws_scale` entirely and utilizing `torch::cuda::synchronize()` to prevent asynchronous memory corruption with downstream hardware encoders (like NVENC).
